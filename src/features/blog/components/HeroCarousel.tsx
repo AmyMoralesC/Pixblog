@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PostDate, T } from "@/components/T";
-import { UNDER_CONSTRUCTION } from "@/lib/routes";
+import { postHref } from "@/lib/routes";
 import type { Post } from "../types/post.types";
 
 const SLIDE_MS = 7000;
@@ -54,7 +54,7 @@ export function HeroCarousel({ posts }: { posts: Post[] }) {
               <p className="mt-7 max-w-[52ch] text-base text-bone/90 sm:text-lg">
                 <T {...post.summary} />
               </p>
-              <Link href={UNDER_CONSTRUCTION} className="btn btn-primary mt-7">
+              <Link href={postHref(post)} className="btn btn-primary mt-7">
                 <T es="Leer nota" en="Read story" />
               </Link>
             </div>

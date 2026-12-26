@@ -10,15 +10,17 @@ export function T({ es, en }: Localized) {
   );
 }
 
-const formatDate = (iso: string, locale: string) =>
-  new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(
-    new Date(iso),
-  );
+const SHORT: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
+const FULL: Intl.DateTimeFormatOptions = { dateStyle: "long" };
 
-export function PostDate({ iso }: { iso: string }) {
+/** `full` spells out the month and adds the year. */
+export function PostDate({ iso, full }: { iso: string; full?: boolean }) {
+  const format = (locale: string) =>
+    new Intl.DateTimeFormat(locale, { ...(full ? FULL : SHORT), timeZone: "UTC" }).format(new Date(iso));
+
   return (
     <time dateTime={iso}>
-      <T es={formatDate(iso, "es-MX")} en={formatDate(iso, "en-US")} />
+      <T es={format("es-MX")} en={format("en-US")} />
     </time>
   );
 }

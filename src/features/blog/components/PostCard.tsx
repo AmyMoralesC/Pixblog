@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PostDate, T } from "@/components/T";
-import { UNDER_CONSTRUCTION } from "@/lib/routes";
+import { postHref } from "@/lib/routes";
 import type { Post } from "../types/post.types";
 
 export function PostCard({ post }: { post: Post }) {
@@ -27,7 +27,7 @@ export function PostCard({ post }: { post: Post }) {
         <p className="mt-3 mb-5 text-sm text-mist">
           <T {...post.summary} />
         </p>
-        <Link href={UNDER_CONSTRUCTION} className="btn btn-glass mt-auto">
+        <Link href={postHref(post)} className="btn btn-glass mt-auto">
           <T es="Leer nota" en="Read story" />
           <span className="sr-only">
             : <T {...post.title} />

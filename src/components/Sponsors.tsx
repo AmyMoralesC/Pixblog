@@ -4,7 +4,7 @@ import { UNDER_CONSTRUCTION } from "@/lib/routes";
 import { SectionHeading } from "./SectionHeading";
 import { T } from "./T";
 
-const sponsors = [
+export const sponsors = [
   { name: "Vexelia", icon: Hexagon, what: { es: "Monitores", en: "Monitors" } },
   { name: "NubeCero", icon: CloudLightning, what: { es: "Juego en la nube", en: "Cloud gaming" } },
   { name: "Ferrante", icon: Swords, what: { es: "Periféricos", en: "Peripherals" } },

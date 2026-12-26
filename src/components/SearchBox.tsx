@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import { useId, useState } from "react";
 import { posts } from "@/features/blog/data/posts";
 import { searchPosts } from "@/features/blog/services/blogApi";
-import { UNDER_CONSTRUCTION } from "@/lib/routes";
+import { postHref } from "@/lib/routes";
 import { T } from "./T";
 
 interface SearchBoxProps {
@@ -57,7 +57,7 @@ export function SearchBox({ autoFocus, resultsAbove }: SearchBoxProps) {
             {results.map((post) => (
               <li key={post.slug}>
                 <Link
-                  href={UNDER_CONSTRUCTION}
+                  href={postHref(post)}
                   onClick={() => setQuery("")}
                   className="flex items-center gap-3 rounded-md p-2 text-sm leading-snug hover:bg-white/10"
                 >

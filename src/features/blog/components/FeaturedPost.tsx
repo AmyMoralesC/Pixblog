@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Eye } from "lucide-react";
 import { T } from "@/components/T";
-import { UNDER_CONSTRUCTION } from "@/lib/routes";
+import { postHref } from "@/lib/routes";
 import type { Post } from "../types/post.types";
 
 export function FeaturedPost({ post }: { post: Post }) {
@@ -37,7 +37,7 @@ export function FeaturedPost({ post }: { post: Post }) {
         <p className="mt-6 text-bone/90">
           <T {...post.summary} />
         </p>
-        <Link href={UNDER_CONSTRUCTION} className="btn btn-primary mt-6">
+        <Link href={postHref(post)} className="btn btn-primary mt-6">
           <T es="Leer nota completa" en="Read the full story" />
         </Link>
       </div>
