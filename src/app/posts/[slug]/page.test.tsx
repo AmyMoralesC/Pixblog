@@ -13,6 +13,11 @@ it("renders the whole article in both languages", async () => {
   expect(screen.getByText("El frío también juega")).toBeInTheDocument();
   expect(screen.getByText("Lo que falta por saber")).toBeInTheDocument();
   expect(screen.getByText("What we still don't know")).toBeInTheDocument();
+  expect(screen.getByText("23 de diciembre de 2026")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Regresar/ })).toHaveAttribute("href", "/");
+  // The narration lasts what the reading time promises.
+  const minutes = screen.getByText(/min de lectura/).textContent!.split(" ")[0];
+  expect(screen.getByText(`0:00 / ${minutes}:00`)).toBeInTheDocument();
   vi.unstubAllGlobals();
 });
 

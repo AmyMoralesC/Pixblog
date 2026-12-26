@@ -10,16 +10,18 @@ interface PostListProps {
   title: Localized;
   more: Localized;
   posts: Post[];
+  /** Drops the summary, date and comments to keep the card short. */
+  titlesOnly?: boolean;
 }
 
-export function PostList({ title, more, posts }: PostListProps) {
+export function PostList({ title, more, posts, titlesOnly }: PostListProps) {
   return (
     <section className="glass flex flex-col rounded-xl p-5">
       <SectionHeading title={title} more={more} />
       <ul className="flex flex-1 flex-col justify-between gap-2">
         {posts.map((post) => (
           <li key={post.slug}>
-            <Link href={postHref(post)} className="-mx-2 flex gap-3 rounded-lg p-2 hover:bg-bone/10">
+            <Link href={postHref(post)} className="-mx-2 flex items-center gap-3 rounded-lg p-2 hover:bg-bone/10">
               <Image
                 src={post.image}
                 alt=""
@@ -31,19 +33,23 @@ export function PostList({ title, more, posts }: PostListProps) {
                 <span className="block font-semibold leading-snug">
                   <T {...post.title} />
                 </span>
-                <span className="mt-1 block leading-snug text-mist">
-                  <T {...post.summary} />
-                </span>
-                <span className="slashed mt-1.5 text-xs text-orchid">
-                  <PostDate iso={post.date} />
-                  <span className="inline-flex items-center gap-1">
-                    <MessageSquare aria-hidden className="size-3.5" />
-                    {post.comments}
-                    <span className="sr-only">
-                      <T es="comentarios" en="comments" />
+                {!titlesOnly && (
+                  <>
+                    <span className="mt-1 block leading-snug text-mist">
+                      <T {...post.summary} />
                     </span>
-                  </span>
-                </span>
+                    <span className="slashed mt-1.5 text-xs text-orchid">
+                      <PostDate iso={post.date} />
+                      <span className="inline-flex items-center gap-1">
+                        <MessageSquare aria-hidden className="size-3.5" />
+                        {post.comments}
+                        <span className="sr-only">
+                          <T es="comentarios" en="comments" />
+                        </span>
+                      </span>
+                    </span>
+                  </>
+                )}
               </span>
             </Link>
           </li>

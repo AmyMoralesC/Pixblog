@@ -5,7 +5,6 @@ import { marked } from "marked";
 import type { Article, ArticleMeta } from "../types/article.types";
 
 const WORDS_READ_PER_MINUTE = 200;
-const WORDS_SPOKEN_PER_SECOND = 2.5;
 
 /** A `---` line ends a reading section. The HTML is safe: the only author is this repository. */
 const toSections = (markdown: string) =>
@@ -22,6 +21,5 @@ export async function getArticle(slug: string): Promise<Article> {
     ...(data as ArticleMeta),
     sections: toSections(spanish).map((es, index) => ({ es, en: en[index] ?? "" })),
     readingMinutes: Math.ceil(words / WORDS_READ_PER_MINUTE),
-    narrationSeconds: Math.round(words / WORDS_SPOKEN_PER_SECOND),
   };
 }

@@ -3,21 +3,22 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { CornerDownRight, Heart, Pin, Reply, UserRound } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { DEMO_NOTICE } from "@/components/DemoNotice";
+import { DEMO_NOTICE, SIGN_IN_NOTICE } from "@/components/Notice";
 import { T } from "@/components/T";
-import { fetchComments } from "../services/commentsApi";
-import type { ArticleMeta } from "../types/article.types";
+import { fakeReplies, fetchComments } from "../services/commentsApi";
+import type { ArticleMeta, Remark } from "../types/article.types";
 
 interface CommentProps {
   user: string;
   likes: number;
   replies: number;
   pinned?: boolean;
+  byAuthor?: boolean;
   children: ReactNode;
 }
 
-function Comment({ user, likes, replies, pinned, children }: CommentProps) {
-  const [liked, setLiked] = useState(false);
+function Comment({ user, likes, replies, pinned, byAuthor, children }: CommentProps) {
+  const action = "flex min-w-10 flex-col items-center gap-1 rounded p-1.5 hover:bg-bone/10";
 
   return (
     <article className="flex gap-3">
@@ -39,27 +40,23 @@ function Comment({ user, likes, replies, pinned, children }: CommentProps) {
               <T es="Fijado por el autor" en="Pinned by the author" />
             </span>
           )}
+          {byAuthor && (
+            <span className="rounded bg-crimson px-1.5 py-0.5 text-xs text-white">
+              <T es="Autor" en="Author" />
+            </span>
+          )}
         </h3>
         <div className="mt-1 leading-relaxed">{children}</div>
       </div>
       <div className="flex shrink-0 items-start text-xs text-mist">
-        <button
-          type="button"
-          aria-pressed={liked}
-          onClick={() => setLiked(!liked)}
-          className="flex min-w-10 flex-col items-center gap-1 rounded p-1.5 hover:bg-bone/10"
-        >
-          <Heart aria-hidden className={`size-5 ${liked ? "fill-crimson text-crimson" : ""}`} />
+        <button type="button" popoverTarget={SIGN_IN_NOTICE} className={action}>
+          <Heart aria-hidden className="size-5" />
           <span className="sr-only">
             <T es="Me gusta" en="Like" />
           </span>
-          {likes + Number(liked)}
+          {likes}
         </button>
-        <button
-          type="button"
-          popoverTarget={DEMO_NOTICE}
-          className="flex min-w-10 flex-col items-center gap-1 rounded p-1.5 hover:bg-bone/10"
-        >
+        <button type="button" popoverTarget={SIGN_IN_NOTICE} className={action}>
           <Reply aria-hidden className="size-5" />
           <span className="sr-only">
             <T es="Responder" en="Reply" />
@@ -68,6 +65,37 @@ function Comment({ user, likes, replies, pinned, children }: CommentProps) {
         </button>
       </div>
     </article>
+  );
+}
+
+/** Shows the first reply; the rest load five at a time. */
+function Replies({ replies, byAuthor }: { replies: Remark[]; byAuthor?: boolean }) {
+  const [visible, setVisible] = useState(1);
+  if (!replies.length) return null;
+
+  return (
+    <div className="mt-5 flex gap-3 pl-4 sm:pl-8">
+      <CornerDownRight aria-hidden className="mt-2 size-6 shrink-0 text-mist" />
+      <div className="min-w-0 flex-1 space-y-5">
+        {replies.slice(0, visible).map(({ user, likes, text }) => (
+          <Comment key={user} user={user} likes={likes} replies={0} byAuthor={byAuthor}>
+            <T {...text} />
+          </Comment>
+        ))}
+        {visible < replies.length && (
+          <button
+            type="button"
+            onClick={() => setVisible(visible + 5)}
+            className="rounded py-1 text-sm font-semibold text-ember hover:underline"
+          >
+            <T
+              es={`Cargar más respuestas (${replies.length - visible})`}
+              en={`Load more replies (${replies.length - visible})`}
+            />
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -80,7 +108,6 @@ export function CommentSection({ pinned, commentsPostId }: CommentSectionProps) 
     initialPageParam: commentsPostId,
     getNextPageParam: (lastPage, _pages, lastParam) => (lastPage.length ? lastParam + 1 : undefined),
   });
-  const { reply } = pinned;
 
   return (
     <section id="comentarios" className="comments mt-14 scroll-mt-64 md:scroll-mt-52 border-t border-bone/20 pt-10 pb-24">
@@ -108,22 +135,21 @@ export function CommentSection({ pinned, commentsPostId }: CommentSectionProps) 
           <Comment user={pinned.user} likes={pinned.likes} replies={1} pinned>
             <T {...pinned.text} />
           </Comment>
-          <div className="mt-5 flex gap-3 pl-4 sm:pl-8">
-            <CornerDownRight aria-hidden className="mt-2 size-6 shrink-0 text-mist" />
-            <div className="flex-1">
-              <Comment user={reply.user} likes={reply.likes} replies={0}>
-                <T {...reply.text} />
-              </Comment>
-            </div>
-          </div>
+          <Replies replies={[pinned.reply]} byAuthor />
         </div>
 
-        {data?.pages.flat().map(({ id, email, body }) => (
-          // The API has no likes or replies, so the id stands in for them and keeps them stable.
-          <Comment key={id} user={email.split("@")[0]!} likes={(id * 37) % 90} replies={id % 4}>
-            <p lang="la">{body}</p>
-          </Comment>
-        ))}
+        {data?.pages.flat().map(({ id, email, body }) => {
+          const replies = fakeReplies(id);
+          return (
+            <div key={id}>
+              {/* The API has no likes, so the id stands in for them and keeps them stable. */}
+              <Comment user={email.split("@")[0]!} likes={(id * 37) % 90} replies={replies.length}>
+                <p lang="la">{body}</p>
+              </Comment>
+              <Replies replies={replies} />
+            </div>
+          );
+        })}
 
         <div role="status">
           {isPending && (

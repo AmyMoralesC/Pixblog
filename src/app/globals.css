@@ -200,7 +200,7 @@ html[lang="en"] [lang="es"] {
   }
 
   /*
-   * Reading page: warm paper instead of night mode. Flipping the tokens is enough
+   * Reading page: soft white paper instead of night mode. Flipping the tokens is enough
    * for every component that already uses them.
    */
   .paper {
@@ -208,13 +208,13 @@ html[lang="en"] [lang="es"] {
     --color-mist: #655b70;
     --color-orchid: #5b33a8;
     --color-ember: #b8123a;
-    background: #fbf4e2;
+    background: #f5f5f3;
     color: var(--color-bone);
     color-scheme: light;
 
     .glass {
       border-color: rgb(44 37 53 / 0.14);
-      background: #fffbf0;
+      background: #fcfcfb;
       backdrop-filter: none;
     }
     .ad-slot {

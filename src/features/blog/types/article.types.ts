@@ -22,7 +22,6 @@ export interface Article extends ArticleMeta {
   /** HTML of the three reading sections */
   sections: Localized[];
   readingMinutes: number;
-  narrationSeconds: number;
 }
 
 /** Shape returned by https://jsonplaceholder.typicode.com/comments */

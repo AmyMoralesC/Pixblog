@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
-import { DEMO_NOTICE } from "@/components/DemoNotice";
+import { DEMO_NOTICE } from "@/components/Notice";
 import { SectionHeading } from "@/components/SectionHeading";
 import { sponsors } from "@/components/Sponsors";
 import { T } from "@/components/T";
@@ -37,9 +37,9 @@ export function ArticleAside({ article, writer }: { article: Article; writer: Wr
           <button
             type="button"
             popoverTarget={DEMO_NOTICE}
-            className="-m-1 grid size-9 place-items-center rounded-full border border-bone/25 hover:border-crimson hover:bg-crimson hover:text-white"
+            className="mt-1 grid size-6 place-items-center rounded-full border border-bone/25 hover:border-crimson hover:bg-crimson hover:text-white"
           >
-            <Plus aria-hidden className="size-5" />
+            <Plus aria-hidden className="size-3.5" />
             <span className="sr-only">
               <T es="Sugerir una etiqueta" en="Suggest a tag" />
             </span>
@@ -62,6 +62,7 @@ export function ArticleAside({ article, writer }: { article: Article; writer: Wr
       <PostList
         title={{ es: "Notas parecidas", en: "Similar stories" }}
         more={{ es: "Ver más notas parecidas", en: "See more similar stories" }}
+        titlesOnly
         posts={posts.filter((post) => article.related.includes(post.slug))}
       />
 

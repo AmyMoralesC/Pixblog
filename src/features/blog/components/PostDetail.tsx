@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowLeft, ArrowUp } from "lucide-react";
 import { QueryProvider } from "@/app/providers/QueryProvider";
 import { AdSlot } from "@/components/AdSlot";
-import { DemoNotice } from "@/components/DemoNotice";
+import { DEMO_NOTICE, Notice, SIGN_IN_NOTICE } from "@/components/Notice";
 import { PostDate, T } from "@/components/T";
 import { writers } from "../data/writers";
 import type { Article } from "../types/article.types";
@@ -30,6 +31,15 @@ export function PostDetail({ post, article }: { post: Post; article: Article }) 
     <main id="inicio" className="paper relative scroll-mt-28">
       <div className="relative h-[42vh] min-h-72 md:h-[62vh]">
         <Image src={post.image} alt="" fill preload sizes="100vw" className="object-cover object-[70%_40%]" />
+        <div className="shell absolute inset-x-0 bottom-5">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-ink/80 px-4 py-2 font-semibold text-white hover:bg-crimson"
+          >
+            <ArrowLeft aria-hidden className="size-4" />
+            <T es="Regresar" en="Go back" />
+          </Link>
+        </div>
       </div>
 
       <div className="shell article-grid pt-10">
@@ -41,7 +51,7 @@ export function PostDetail({ post, article }: { post: Post; article: Article }) 
             <Image src={writer.image} alt="" width={96} height={54} className="size-11 rounded-full object-cover" />
             <p className="slashed">
               <span>{post.author}</span>
-              <PostDate iso={post.date} />
+              <PostDate iso={post.date} full />
               <span>
                 <T es={`${article.readingMinutes} min de lectura`} en={`${article.readingMinutes} min read`} />
               </span>
@@ -59,7 +69,7 @@ export function PostDetail({ post, article }: { post: Post; article: Article }) 
           <ShareButton />
         </div>
 
-        <NarrationPlayer author={post.author} duration={article.narrationSeconds} />
+        <NarrationPlayer author={post.author} duration={article.readingMinutes * 60} />
 
         <article className="article min-w-0 space-y-10 border-t border-bone/20 pt-8">
           <Reading section={first} />
@@ -97,7 +107,22 @@ export function PostDetail({ post, article }: { post: Post; article: Article }) 
           <T es="Volver arriba" en="Back to top" />
         </a>
       </div>
-      <DemoNotice />
+      <Notice
+        id={DEMO_NOTICE}
+        title={{ es: "Función no disponible", en: "Feature not available" }}
+        text={{
+          es: "Esta parte todavía no está implementada en la demo.",
+          en: "This part has not been implemented in the demo yet.",
+        }}
+      />
+      <Notice
+        id={SIGN_IN_NOTICE}
+        title={{ es: "Inicia sesión", en: "Sign in" }}
+        text={{
+          es: "Tienes que iniciar sesión para responder o dar like.",
+          en: "You need to sign in to reply or like a comment.",
+        }}
+      />
     </main>
   );
 }
