@@ -9,15 +9,16 @@ import type { Localized, Post } from "../types/post.types";
 interface PostListProps {
   title: Localized;
   more: Localized;
+  moreHref: string;
   posts: Post[];
   /** Drops the summary, date and comments to keep the card short. */
   titlesOnly?: boolean;
 }
 
-export function PostList({ title, more, posts, titlesOnly }: PostListProps) {
+export function PostList({ title, more, moreHref, posts, titlesOnly }: PostListProps) {
   return (
     <section className="glass flex flex-col rounded-xl p-5">
-      <SectionHeading title={title} more={more} />
+      <SectionHeading title={title} more={more} moreHref={moreHref} />
       <ul className="flex flex-1 flex-col justify-between gap-2">
         {posts.map((post) => (
           <li key={post.slug}>

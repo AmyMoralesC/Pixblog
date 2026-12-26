@@ -6,7 +6,7 @@ import { DEMO_NOTICE } from "@/components/Notice";
 import { SectionHeading } from "@/components/SectionHeading";
 import { sponsors } from "@/components/Sponsors";
 import { T } from "@/components/T";
-import { UNDER_CONSTRUCTION } from "@/lib/routes";
+import { POSTS, UNDER_CONSTRUCTION } from "@/lib/routes";
 import { posts } from "../data/posts";
 import type { Article } from "../types/article.types";
 import type { Writer } from "../types/post.types";
@@ -62,6 +62,7 @@ export function ArticleAside({ article, writer }: { article: Article; writer: Wr
       <PostList
         title={{ es: "Notas parecidas", en: "Similar stories" }}
         more={{ es: "Ver más notas parecidas", en: "See more similar stories" }}
+        moreHref={POSTS}
         titlesOnly
         posts={posts.filter((post) => article.related.includes(post.slug))}
       />
