@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Albert_Sans, Saira } from "next/font/google";
+import { Albert_Sans, Literata, Saira } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const saira = Saira({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-saira" });
 const albert = Albert_Sans({ subsets: ["latin"], variable: "--font-albert" });
+const literata = Literata({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-literata", preload: false });
 
 export const metadata: Metadata = {
   title: { default: "Pixblog - Demo", template: "%s | Pixblog" },
@@ -22,7 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="es"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${saira.variable} ${albert.variable}`}
+      className={`${saira.variable} ${albert.variable} ${literata.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: restoreLang }} />

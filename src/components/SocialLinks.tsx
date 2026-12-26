@@ -38,7 +38,7 @@ export function SocialLinks({ compact }: { compact?: boolean }) {
             href={UNDER_CONSTRUCTION}
             className={
               compact
-                ? "grid size-10 place-items-center rounded-md bg-white/10 hover:bg-crimson"
+                ? "grid size-10 place-items-center rounded-md bg-bone/10 hover:bg-crimson hover:text-white"
                 : "flex flex-col items-center gap-2 rounded-lg bg-white/5 py-3 text-xs text-mist hover:bg-crimson hover:text-white"
             }
           >

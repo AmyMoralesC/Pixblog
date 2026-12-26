@@ -13,7 +13,7 @@ const menu = [
 export function SiteHeader() {
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/70 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/90 backdrop-blur-xl">
         <div className="shell flex min-h-16 flex-wrap items-center gap-x-3 gap-y-1 py-2">
           <Link href="/" className="font-display text-xl font-bold italic">
             Pixblog - Demo

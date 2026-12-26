@@ -17,6 +17,7 @@ export const posts: Post[] = [
     date: "2026-12-23",
     reads: 12480,
     comments: 96,
+    readable: true,
   },
   {
     slug: "neon-distrito-nueve",
@@ -129,6 +130,7 @@ export const posts: Post[] = [
     date: "2026-12-12",
     reads: 48213,
     comments: 268,
+    readable: true,
   },
   {
     slug: "final-mundial-arena",
