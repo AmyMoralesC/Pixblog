@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   description: "Noticias, reseñas y tecnología para quienes viven los videojuegos.",
 };
 
-// Runs before first paint so a returning English reader never sees a flash of Spanish.
-const restoreLang = `try{if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}`;
+// Runs before first paint so a returning reader never sees a flash of the other language or reading mode.
+const restorePreferences = `try{const r=document.documentElement;if(localStorage.getItem("lang")==="en")r.lang="en";if(localStorage.getItem("reading")==="dark")r.dataset.reading="dark"}catch{}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${saira.variable} ${albert.variable} ${literata.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: restoreLang }} />
+        <script dangerouslySetInnerHTML={{ __html: restorePreferences }} />
       </head>
       {/* Browser extensions can add attributes to <body> before React loads. */}
       <body suppressHydrationWarning className="flex min-h-dvh flex-col antialiased">

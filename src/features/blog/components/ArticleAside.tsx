@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
-import { DEMO_NOTICE } from "@/components/Notice";
+import { DEMO_NOTICE } from "@/lib/notices";
 import { SectionHeading } from "@/components/SectionHeading";
 import { sponsors } from "@/components/Sponsors";
 import { T } from "@/components/T";

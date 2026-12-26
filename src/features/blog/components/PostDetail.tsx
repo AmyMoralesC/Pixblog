@@ -3,14 +3,16 @@ import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowUp } from "lucide-react";
 import { QueryProvider } from "@/app/providers/QueryProvider";
 import { AdSlot } from "@/components/AdSlot";
-import { DEMO_NOTICE, Notice, SIGN_IN_NOTICE } from "@/components/Notice";
+import { Notice } from "@/components/Notice";
 import { PostDate, T } from "@/components/T";
+import { DEMO_NOTICE, SIGN_IN_NOTICE } from "@/lib/notices";
 import { writers } from "../data/writers";
 import type { Article } from "../types/article.types";
 import type { Localized, Post } from "../types/post.types";
 import { ArticleAside } from "./ArticleAside";
 import { CommentSection } from "./CommentSection";
 import { NarrationPlayer } from "./NarrationPlayer";
+import { ReadingModeToggle } from "./ReadingModeToggle";
 import { ShareButton } from "./ShareButton";
 
 function Reading({ section }: { section?: Localized }) {
@@ -66,6 +68,7 @@ export function PostDetail({ post, article }: { post: Post; article: Article }) 
               <T es="Ir a los comentarios" en="Go to comments" />
             </span>
           </a>
+          <ReadingModeToggle />
           <ShareButton />
         </div>
 
