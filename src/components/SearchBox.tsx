@@ -13,9 +13,10 @@ interface SearchBoxProps {
   autoFocus?: boolean;
   /** Where the results open; the footer has no room below it. */
   resultsAbove?: boolean;
+  onPick?: () => void;
 }
 
-export function SearchBox({ autoFocus, resultsAbove }: SearchBoxProps) {
+export function SearchBox({ autoFocus, resultsAbove, onPick }: SearchBoxProps) {
   const id = useId();
   const [query, setQuery] = useState("");
   const results = searchPosts(posts, query).slice(0, 5);
@@ -58,7 +59,10 @@ export function SearchBox({ autoFocus, resultsAbove }: SearchBoxProps) {
               <li key={post.slug}>
                 <Link
                   href={postHref(post)}
-                  onClick={() => setQuery("")}
+                  onClick={() => {
+                    setQuery("");
+                    onPick?.();
+                  }}
                   className="flex items-center gap-3 rounded-md p-2 text-sm leading-snug hover:bg-white/10"
                 >
                   <Image src={post.image} alt="" width={64} height={36} className="shrink-0 rounded" />

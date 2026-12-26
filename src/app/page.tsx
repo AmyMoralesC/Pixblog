@@ -11,6 +11,7 @@ import { PostList } from "@/features/blog/components/PostList";
 import { Writers } from "@/features/blog/components/Writers";
 import { posts } from "@/features/blog/data/posts";
 import { buildHomeFeed } from "@/features/blog/services/blogApi";
+import { POPULAR, POSTS } from "@/lib/routes";
 
 export default function HomePage() {
   const { hero, mostRead, popular, recent } = buildHomeFeed(posts);
@@ -28,6 +29,7 @@ export default function HomePage() {
           <PostList
             title={{ es: "Notas populares", en: "Popular stories" }}
             more={{ es: "Ver todas las notas populares", en: "See all popular stories" }}
+            moreHref={POPULAR}
             posts={popular}
           />
         </div>
@@ -38,6 +40,7 @@ export default function HomePage() {
               <SectionHeading
                 title={{ es: "Notas recientes", en: "Latest stories" }}
                 more={{ es: "Ver todas las notas recientes", en: "See all latest stories" }}
+                moreHref={POSTS}
               />
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {recent.map((post) => (
