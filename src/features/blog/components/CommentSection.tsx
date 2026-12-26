@@ -3,7 +3,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { CornerDownRight, Heart, Pin, Reply, UserRound } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { DEMO_NOTICE, SIGN_IN_NOTICE } from "@/components/Notice";
+import { DEMO_NOTICE, SIGN_IN_NOTICE } from "@/lib/notices";
 import { T } from "@/components/T";
 import { fakeReplies, fetchComments } from "../services/commentsApi";
 import type { ArticleMeta, Remark } from "../types/article.types";
