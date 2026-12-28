@@ -14,11 +14,14 @@ export interface Post {
   date: string;
   reads: number;
   comments: number;
+  /** Set when src/content/posts has the article; the rest link to the under-construction page. */
+  readable?: true;
 }
 
 export interface Writer {
   name: string;
   image: string;
   beat: Localized;
+  bio: Localized;
   quote: Localized;
 }

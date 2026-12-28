@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { UNDER_CONSTRUCTION } from "@/lib/routes";
+import type { Localized } from "@/features/blog/types/post.types";
+import { POSTS, UNDER_CONSTRUCTION } from "@/lib/routes";
 import { LogoMark } from "./Logo";
 import { SearchBox } from "./SearchBox";
 import { SocialLinks } from "./SocialLinks";
 import { T } from "./T";
 
-const columns = [
+const columns: (Localized & { href?: string })[][] = [
   [
-    { es: "Noticias", en: "News" },
+    { es: "Noticias", en: "News", href: POSTS },
     { es: "Reseñas", en: "Reviews" },
     { es: "Tecnología", en: "Tech" },
   ],
@@ -34,9 +35,9 @@ export function SiteFooter() {
         <nav className="flex gap-12">
           {columns.map((links, index) => (
             <ul key={index}>
-              {links.map((link) => (
+              {links.map(({ href, ...link }) => (
                 <li key={link.es}>
-                  <Link href={UNDER_CONSTRUCTION} className="inline-block py-1.5 text-mist hover:text-white">
+                  <Link href={href ?? UNDER_CONSTRUCTION} className="inline-block py-1.5 text-mist hover:text-white">
                     <T {...link} />
                   </Link>
                 </li>

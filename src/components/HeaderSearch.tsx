@@ -14,7 +14,7 @@ export function HeaderSearch() {
     <>
       {open && (
         <div id="header-search" className="search-unfold max-md:order-last max-md:basis-full md:w-64">
-          <SearchBox autoFocus />
+          <SearchBox autoFocus onPick={() => setOpen(false)} />
         </div>
       )}
       <button

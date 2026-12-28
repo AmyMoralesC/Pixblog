@@ -6,11 +6,12 @@ import { Sponsors } from "@/components/Sponsors";
 import { T } from "@/components/T";
 import { FeaturedPost } from "@/features/blog/components/FeaturedPost";
 import { HeroCarousel } from "@/features/blog/components/HeroCarousel";
-import { PopularPosts } from "@/features/blog/components/PopularPosts";
 import { PostCard } from "@/features/blog/components/PostCard";
+import { PostList } from "@/features/blog/components/PostList";
 import { Writers } from "@/features/blog/components/Writers";
 import { posts } from "@/features/blog/data/posts";
 import { buildHomeFeed } from "@/features/blog/services/blogApi";
+import { POPULAR, POSTS } from "@/lib/routes";
 
 export default function HomePage() {
   const { hero, mostRead, popular, recent } = buildHomeFeed(posts);
@@ -25,7 +26,12 @@ export default function HomePage() {
       <div className="shell relative space-y-10 pb-16">
         <div className="home-grid">
           {mostRead && <FeaturedPost post={mostRead} />}
-          <PopularPosts posts={popular} />
+          <PostList
+            title={{ es: "Notas populares", en: "Popular stories" }}
+            more={{ es: "Ver todas las notas populares", en: "See all popular stories" }}
+            moreHref={POPULAR}
+            posts={popular}
+          />
         </div>
 
         <div className="home-grid">
@@ -34,6 +40,7 @@ export default function HomePage() {
               <SectionHeading
                 title={{ es: "Notas recientes", en: "Latest stories" }}
                 more={{ es: "Ver todas las notas recientes", en: "See all latest stories" }}
+                moreHref={POSTS}
               />
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {recent.map((post) => (
