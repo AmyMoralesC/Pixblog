@@ -82,5 +82,6 @@ for (const path of ["/", "/posts", story.path]) {
     await page.addStyleTag({ content: ".ad-slot { display: none !important }" });
     await expect(ads.first()).toBeHidden();
     expect(await spaces()).toEqual(before);
+    await expect(page.locator("aside:has(> .ad-slot) > svg").first()).toBeVisible();
   });
 }
