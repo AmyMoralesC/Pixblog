@@ -69,3 +69,18 @@ test("reuses the ISR page but renders the SSR one on every visit", async ({ requ
   await expect.poll(async () => (await generatedAt("/posts")) === (await generatedAt("/posts"))).toBe(true);
   expect((await request.get("/posts")).headers()["cache-control"]).toContain("s-maxage=60");
 });
+
+for (const path of ["/", "/posts", story.path]) {
+  test(`keeps the ad spaces when a blocker hides the ads: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const ads = page.locator(".ad-slot");
+    const spaces = () => page.locator("aside:has(> .ad-slot)").evaluateAll((all) => all.map((ad) => ad.clientHeight));
+    const before = await spaces();
+    expect(before.length).toBeGreaterThan(0);
+
+    // The rule EasyList ships.
+    await page.addStyleTag({ content: ".ad-slot { display: none !important }" });
+    await expect(ads.first()).toBeHidden();
+    expect(await spaces()).toEqual(before);
+  });
+}

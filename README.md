@@ -4,7 +4,7 @@ A gaming and tech blog built with the **Next.js App Router**, where each page us
 
 This is a portfolio demo. Games, studios, products and writers are fictional, and anything outside its scope leads to an "under construction" page or a short notice.
 
-**[Repository](https://github.com/AmyMoralesC/Pixblog)**
+**[Live demo](https://pixblog.vercel.app)** · **[Repository](https://github.com/AmyMoralesC/Pixblog)**
 
 ## Features
 
