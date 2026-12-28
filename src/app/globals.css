@@ -164,7 +164,7 @@ html[lang="en"] [lang="es"] {
     &::after { right: 0.7rem; bottom: 0.7rem; border-top: 0; border-left: 0; }
   }
 
-  .ad-slot {
+  .striped-panel {
     border: 1px solid rgb(255 255 255 / 0.1);
     background: repeating-linear-gradient(-62deg, rgb(191 166 255 / 0.07) 0 14px, rgb(191 166 255 / 0.02) 14px 28px);
   }
@@ -218,7 +218,7 @@ html[lang="en"] [lang="es"] {
       background: var(--card);
       backdrop-filter: none;
     }
-    .ad-slot {
+    .striped-panel {
       border-color: color-mix(in srgb, var(--color-bone) 14%, transparent);
       background: repeating-linear-gradient(-62deg, color-mix(in srgb, var(--color-orchid) 9%, transparent) 0 14px, color-mix(in srgb, var(--color-orchid) 3%, transparent) 14px 28px);
     }
