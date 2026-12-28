@@ -4,7 +4,13 @@ import { PostDate, T } from "@/components/T";
 import { postHref } from "@/lib/routes";
 import type { Post } from "../types/post.types";
 
-export function PostCard({ post }: { post: Post }) {
+interface PostCardProps {
+  post: Post;
+  /** For a card visible on load, whose image is likely the largest paint. */
+  preload?: boolean;
+}
+
+export function PostCard({ post, preload }: PostCardProps) {
   return (
     <article className="glass flex flex-col overflow-hidden rounded-xl">
       <div className="hud relative aspect-video">
@@ -12,6 +18,7 @@ export function PostCard({ post }: { post: Post }) {
           src={post.image}
           alt=""
           fill
+          preload={preload}
           sizes="(min-width: 1280px) 260px, (min-width: 640px) 45vw, 100vw"
           className="object-cover"
         />

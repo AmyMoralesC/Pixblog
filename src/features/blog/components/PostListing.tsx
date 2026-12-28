@@ -30,8 +30,8 @@ export function PostListing({ title, freshness, posts, communityTitle, community
 
       <div className="home-grid">
         <div className="grid content-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {posts.map((post) => (
-            <PostCard key={post.slug} post={post} />
+          {posts.map((post, index) => (
+            <PostCard key={post.slug} post={post} preload={index === 0} />
           ))}
         </div>
 
