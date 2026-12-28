@@ -34,6 +34,7 @@ export const posts: Post[] = [
     date: "2026-12-22",
     reads: 9875,
     comments: 134,
+    readable: true,
   },
   {
     slug: "orbita-muerta",
@@ -50,6 +51,7 @@ export const posts: Post[] = [
     date: "2026-12-21",
     reads: 8210,
     comments: 71,
+    readable: true,
   },
   {
     slug: "consola-portatil-vega",
@@ -66,6 +68,7 @@ export const posts: Post[] = [
     date: "2026-12-20",
     reads: 7340,
     comments: 88,
+    readable: true,
   },
   {
     slug: "chips-trazado-rayos",

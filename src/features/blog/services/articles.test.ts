@@ -6,8 +6,8 @@ import { getArticle } from "./articles";
 
 const readable = posts.filter((post) => post.readable);
 
-it("has at least two readable posts", () => {
-  expect(readable.length).toBeGreaterThanOrEqual(2);
+it("has at least five readable posts", () => {
+  expect(readable.length).toBeGreaterThanOrEqual(5);
 });
 
 describe.each(readable)("article $slug", (post) => {
